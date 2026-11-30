@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: savesphere
+  flyway:
+    enabled: true
+    # makes Flyway fail immediately and identity incorrectly named files instead
+    # of silently skipping them
+    validate-migration-naming: true
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/savesphere_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${password}
+
+  jpa:
+    hibernate:
+      ddl_auto: none
+    open-in_view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration: 3600000
+
+
+
