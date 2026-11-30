@@ -9,9 +9,9 @@ SELECT
 	id,
 	full_name,
 	email,
-	passwordhash,
+	password_hash,
 	created_at
 FROM users;
 
 -- Drop database
-DROP DATABASE savesphere_db;
+--DROP DATABASE savesphere_db;

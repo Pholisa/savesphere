@@ -1,14 +1,10 @@
 package com.savesphere.user.service;
 
-import com.savesphere.user.dto.LoginRequest;
-import com.savesphere.user.dto.LoginResponse;
-import com.savesphere.user.dto.RegisterRequest;
-import com.savesphere.user.dto.RegisterResponse;
+import com.savesphere.user.dto.*;
 import com.savesphere.user.entity.User;
 import com.savesphere.user.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -85,5 +81,21 @@ public class AuthService {
 
         // Return authentication response
         return new LoginResponse(token, "Bearer");
+    }
+
+    // Inside AuthService
+    public UserProfileResponse getCurrentUser(String email) {
+        User user = userRepository.findByEmailIgnoreCase(email)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "User not found"
+                ));
+
+        return new UserProfileResponse(
+                user.getId(),
+                user.getFullName(),
+                user.getEmail(),
+                user.getCreatedAt()
+        );
     }
 }

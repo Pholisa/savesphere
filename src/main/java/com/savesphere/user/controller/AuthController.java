@@ -1,17 +1,12 @@
 package com.savesphere.user.controller;
 
-import com.savesphere.user.dto.LoginRequest;
-import com.savesphere.user.dto.LoginResponse;
-import com.savesphere.user.dto.RegisterRequest;
-import com.savesphere.user.dto.RegisterResponse;
+import com.savesphere.user.dto.*;
 import com.savesphere.user.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -39,6 +34,16 @@ public class AuthController {
             @Valid @RequestBody LoginRequest request) {
 
         LoginResponse response = authService.login(request);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<UserProfileResponse> getCurrentUser(
+            Authentication authentication) {
+
+        UserProfileResponse response =
+                authService.getCurrentUser(authentication.getName());
 
         return ResponseEntity.ok(response);
     }
