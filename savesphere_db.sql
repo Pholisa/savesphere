@@ -14,4 +14,18 @@ SELECT
 FROM users;
 
 -- Drop database
---DROP DATABASE savesphere_db;
+DROP DATABASE savesphere_db;
+
+-- Check flyway's migration history  
+SELECT *
+FROM flyway_schema_history
+ORDER BY installed_rank;
+
+-- Checking categories
+SELECT
+	id,
+	user_id,
+	category_name,
+	type
+FROM categories
+ORDER BY type, category_name;
