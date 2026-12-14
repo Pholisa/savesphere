@@ -107,7 +107,7 @@ function Categories() {
                     name="categoryName"
                     value={formData.categoryName}
                     onChange={handleChange}
-                    placeholder="Please enter category name"
+                    placeholder="Enter category name"
                     required
                 />
 
