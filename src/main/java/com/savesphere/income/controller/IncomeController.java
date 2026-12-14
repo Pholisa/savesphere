@@ -5,7 +5,6 @@ import com.savesphere.income.dto.IncomeResponse;
 import com.savesphere.income.service.IncomeService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -43,22 +42,22 @@ public class IncomeController {
     }
 
 
-@GetMapping("/{id}")
-public ResponseEntity<IncomeResponse> getIncome(
+    @GetMapping("/{id}")
+    public ResponseEntity<IncomeResponse> getIncome(
         @PathVariable Long id,
         Authentication authentication
-) {
+    ) {
     return ResponseEntity.ok(
             incomeService.getIncome(id, authentication.getName())
-    );
-}
+     );
+    }
 
-@PutMapping("/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<IncomeResponse> updateIncome(
             @PathVariable Long id,
             @Valid @RequestBody IncomeRequest request,
             Authentication authentication
-){
+        ){
         return ResponseEntity.ok(
                 incomeService.updateIncome(
                         id,
@@ -66,16 +65,16 @@ public ResponseEntity<IncomeResponse> getIncome(
                         authentication.getName()
                 )
         );
-}
+    }
 
-@DeleteMapping("/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteIncome(
             @PathVariable Long id,
             Authentication authentication
-) {
+    ) {
         incomeService.deleteIncome(id, authentication.getName());
 
         return ResponseEntity.noContent().build();
 
-}
+    }
 }
