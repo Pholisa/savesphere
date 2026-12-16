@@ -300,7 +300,8 @@ button:disabled {
 }
 
 /* Summary card */
-.income-summary {
+.income-summary,
+.expense-summary{
   padding: 28px;
   margin-bottom: 24px;
   border-radius: var(--radius-lg);
@@ -309,7 +310,8 @@ button:disabled {
   box-shadow: var(--shadow);
 }
 
-.income-summary h2 {
+.income-summary h2,
+.expense-summary h2{
   color: rgba(255, 255, 255, 0.85);
   font-size: 14px;
   font-weight: 600;
@@ -317,7 +319,8 @@ button:disabled {
   letter-spacing: 0.06em;
 }
 
-.income-summary h1 {
+.income-summary h1,
+.expense-summary h1{
   color: var(--white);
   font-size: 36px;
   margin-top: 6px;
@@ -361,6 +364,7 @@ button:disabled {
 
 /* List card */
 .income-list,
+.expense-list,
 .category-list {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -370,19 +374,22 @@ button:disabled {
 }
 
 .income-list h2,
+.expense-list h2,
 .category-list h2 {
   font-size: 18px;
   padding: 20px 24px;
   border-bottom: 1px solid var(--border);
 }
 
-.income-list > p {
+.income-list > p,
+.expense-list > p{
   padding: 24px;
   color: var(--text-muted);
   text-align: center;
 }
 
 .income-item,
+.expense-item,
 .category-item {
   display: flex;
   justify-content: space-between;
@@ -394,33 +401,39 @@ button:disabled {
 }
 
 .income-item:last-child,
+.expense-item:last-child,
 .category-item:last-child {
   border-bottom: none;
 }
 
 .income-item:hover,
+.expense-item:hover,
 .category-item:hover {
   background: #f8fafc;
 }
 
 .income-item p,
+.expense-item p,
 .category-item p {
   color: var(--text-muted);
   font-size: 14px;
 }
 
 .income-item small,
+.expense-item small,
 .category-item small {
   color: #94a3b8;
   font-size: 12px;
 }
 
 /* Amount column */
-.income-item > div:last-child {
+.income-item > div:last-child,
+.expense-item > div:last-child{
   text-align: right;
 }
 
-.income-item > div:last-child > strong {
+.income-item > div:last-child > strong,
+.expense-item > div:last-child > strong{
   display: block;
   color: var(--primary);
   font-size: 17px;
@@ -428,6 +441,7 @@ button:disabled {
 
 /* Row action buttons (Edit / Delete) */
 .income-item button,
+.expense-item button,
 .category-item button {
   padding: 6px 12px;
   font-size: 13px;
@@ -438,17 +452,20 @@ button:disabled {
 }
 
 .income-item button:hover,
+.expense-item button:hover,
 .category-item button:hover {
   background: var(--primary-soft);
   border-color: var(--primary);
 }
 
 .income-item button:last-child:not(:first-child),
+.expense-item button:last-child:not(:first-child),
 .category-item button:last-child:not(:first-child) {
   color: var(--error);
 }
 
 .income-item button:last-child:not(:first-child):hover,
+.expense-item button:last-child:not(:first-child):hover,
 .category-item button:last-child:not(:first-child):hover {
   background: var(--error-bg);
   border-color: var(--error);
@@ -470,27 +487,33 @@ button:disabled {
 
   .data-form,
   .income-summary,
+  .expense-summary,
   .dashboard-container main {
     padding: 22px;
   }
 
-  .income-summary h1 {
+  .income-summary h1,
+  .expense-summary h1{
     font-size: 28px;
   }
 
   .income-item,
+  .expense-item,
   .category-item {
     flex-direction: column;
     align-items: flex-start;
     padding: 16px;
   }
 
-  .income-item > div:last-child {
+  .income-item > div:last-child,
+  .expense-item > div:last-child{
     text-align: left;
   }
 
   .income-item button,
+  .expense-item button,
   .category-item button {
     margin: 8px 6px 0 0;
   }
 }
+
