@@ -2,8 +2,7 @@ import api from "./api.js";
 
 const getIncome = async () => {
     const response =  await api.get("/api/income");
-    console.log("API income data:", response.data);
-    return response.data ??[];
+    return response.data;
 };
 
 const createIncome = async (incomeData) => {

@@ -27,10 +27,7 @@ function Income() {
                 categoryService.getCategories()
             ]);
 
-            console.log("Income response:", incomeData);
-            console.log("Category response:", categoryData);
-
-            setIncome(Array.isArray(incomeData) ? incomeData : []);
+            setIncome(incomeData);
             setCategories(
                 categoryData.filter(
                     (category) => category.type === "INCOME"
@@ -60,7 +57,6 @@ function Income() {
     // Add or update income
     const handleSubmit = async (event) => {
         event.preventDefault();
-        console.log("Income form submitted:", formData);
         setError("");
 
         try {
