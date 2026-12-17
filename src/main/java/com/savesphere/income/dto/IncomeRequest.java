@@ -22,6 +22,7 @@ public record IncomeRequest(
         @Size(max = 500, message = "Description cannot exceed 500 characters")
         String description,
 
+        @NotNull(message = "Category is required")
         Long categoryId
 
 ) {
