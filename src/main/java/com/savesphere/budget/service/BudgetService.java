@@ -20,6 +20,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class BudgetService {
 
     private final BudgetRepository budgetRepository;
